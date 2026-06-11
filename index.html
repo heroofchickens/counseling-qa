@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>成約率アップカウンセリング｜よくある19のお悩みと回答</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', 'YuGothic', sans-serif;
+    background: #f5f6fa;
+    color: #1e293b;
+    line-height: 1.8;
+  }
+
+  /* ===== HEADER ===== */
+  .hero {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+    color: #fff;
+    text-align: center;
+    padding: 56px 24px 48px;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 999px;
+    font-size: 13px;
+    padding: 4px 16px;
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+  }
+  .hero h1 {
+    font-size: clamp(22px, 5vw, 32px);
+    font-weight: 800;
+    line-height: 1.4;
+    margin-bottom: 24px;
+  }
+  .hero-lead {
+    max-width: 640px;
+    margin: 0 auto;
+    font-size: 15px;
+    color: rgba(255,255,255,0.88);
+    line-height: 1.9;
+  }
+  .hero-bullets {
+    display: inline-block;
+    text-align: left;
+    margin-top: 16px;
+  }
+  .hero-bullets li {
+    list-style: none;
+    padding-left: 20px;
+    position: relative;
+    font-size: 14px;
+    color: rgba(255,255,255,0.9);
+  }
+  .hero-bullets li::before {
+    content: '✦';
+    position: absolute;
+    left: 0;
+    color: #93c5fd;
+    font-size: 11px;
+    top: 3px;
+  }
+
+  /* ===== MAIN CONTAINER ===== */
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px 64px;
+  }
+
+  .section-label {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #2563eb;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .section-title {
+    text-align: center;
+    font-size: 20px;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 32px;
+  }
+
+  /* ===== ACCORDION ===== */
+  .qa-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .qa-item {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    transition: box-shadow 0.2s;
+  }
+  .qa-item.open {
+    box-shadow: 0 4px 16px rgba(37,99,235,0.12);
+    border-color: #bfdbfe;
+  }
+
+  /* Q toggle button */
+  .qa-toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 18px 20px;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s;
+  }
+  .qa-toggle:hover { background: #f0f7ff; }
+  .qa-item.open .qa-toggle { background: #eff6ff; }
+
+  .q-badge {
+    flex-shrink: 0;
+    background: #1e3a5f;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    border-radius: 6px;
+    padding: 3px 8px;
+    margin-top: 2px;
+  }
+  .q-num {
+    color: #93c5fd;
+    font-size: 10px;
+    display: block;
+    text-align: center;
+    line-height: 1;
+    margin-bottom: 1px;
+  }
+
+  .q-text {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.6;
+  }
+
+  .qa-arrow {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+    transition: transform 0.3s, background 0.2s;
+  }
+  .qa-item.open .qa-arrow {
+    transform: rotate(180deg);
+    background: #bfdbfe;
+  }
+  .qa-arrow svg { display: block; }
+
+  /* Answer body */
+  .qa-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+  }
+  .qa-body-inner {
+    padding: 0 20px 20px;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 20px;
+  }
+
+  /* A section */
+  .a-block {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .a-badge {
+    flex-shrink: 0;
+    background: #059669;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    border-radius: 6px;
+    padding: 3px 10px;
+    height: fit-content;
+    margin-top: 2px;
+  }
+  .a-text {
+    font-size: 14px;
+    color: #334155;
+    line-height: 1.9;
+  }
+
+  /* POINT section */
+  .point-block {
+    background: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    border-radius: 0 8px 8px 0;
+    padding: 14px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .point-badge {
+    flex-shrink: 0;
+    background: #f59e0b;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    border-radius: 6px;
+    padding: 3px 8px;
+    margin-top: 1px;
+  }
+  .point-text {
+    font-size: 13.5px;
+    color: #78350f;
+    line-height: 1.85;
+  }
+
+  /* ===== FOOTER CTA ===== */
+  .footer-cta {
+    margin-top: 56px;
+    background: linear-gradient(135deg, #1e3a5f 0%, #1d4ed8 100%);
+    border-radius: 16px;
+    padding: 40px 32px;
+    text-align: center;
+    color: #fff;
+  }
+  .footer-cta p {
+    font-size: 15px;
+    line-height: 2;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 8px;
+  }
+  .footer-cta .accent {
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .footer-cta .closing {
+    margin-top: 20px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.7;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 600px) {
+    .qa-toggle { padding: 14px 14px; gap: 10px; }
+    .q-text { font-size: 14px; }
+    .qa-body-inner { padding: 14px 14px 16px; }
+    .footer-cta { padding: 28px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">成約率アップカウンセリング チョイ見せ！</div>
+  <h1>よくある19のお悩みと回答</h1>
+  <div class="hero-lead">
+    成約率アップカウンセリングにお申し込みいただきありがとうございます。<br>
+    当日を最大限に有効活用していただくために、過去のカウンセリングからよくある19のお悩みをQ&A形式にまとめました。
+    <ul class="hero-bullets">
+      <li>「当日どんなことが聞けるんだろう」</li>
+      <li>「こんな悩みも相談していいのかな」</li>
+      <li>「自分の悩みを整理しておきたい」</li>
+    </ul>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+  <p class="section-label">Q &amp; A</p>
+  <p class="section-title">気になる質問をタップして読む</p>
+
+  <div class="qa-list">
+
+    <!-- Q1 -->
+    <div class="qa-item">
+      <button class="qa-toggle" onclick="toggle(this)">
+        <span class="q-badge"><span class="q-num">Q</span>01</span>
+        <span class="q-text">商品の説明は得意なのですが、お客様の「心を動かす」ことが苦手です。「今じゃなくてもいいかな」と断られた際にどう切り返せばいいか分からず無言になってしまいます。</span>
+        <span class="qa-arrow"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <div class="qa-body">
+        <div class="qa-body-inner">
+          <div class="a-block">
+            <span class="a-badge">A</span>
+            <p class="a-text">成績に波がある最大の原因は、商談の初期フェーズである「ヒアリング（不安の共有）」を飛ばして、いきなりプレゼン（商品説明）に入ってしまっていることです。<br><br>
+            お客様の心の準備ができる前に商品説明をしてしまっている。つまり「しゃべり出すのが早すぎる」のです。商品の魅力を伝えたくなる気持ちをぐっとこらえて、ファーストアプローチに丁寧に取り組むとよいでしょう。<br><br>
+            商談の最後、お客様から「今日は申し込まないよ」「考えます」といった言葉が出た際に切り返しができないまま終わってしまうと、コンスタントに契約を取ることは難しくなります。まずは初期のヒアリングを丁寧に行い、お客様が話しやすい状況を作ることがスムーズな商談の第一歩です。</p>
+          </div>
+          <div class="point-block">
+            <span class="point-badge">POINT</span>
+            <p class="point-text">商品説明の前に、お客様に心の準備をしてもらうフェーズが重要です。カウンセリングでは具体的な話し方なども解説しています。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="qa-item">
+      <button class="qa-toggle" onclick="toggle(this)">
+        <span class="q-badge"><span class="q-num">Q</span>02</span>
+        <span class="q-text">保険営業です。20代〜30代のお客様に「お金がない」「趣味にお金を使いたい」と断られた際、「節約できませんか？」というワンパターンの返しか出来ません。効果的な切り返しはありますか？</span>
+        <span class="qa-arrow"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <div class="qa-body">
+        <div class="qa-body-inner">
+          <div class="a-block">
+            <span class="a-badge">A</span>
+            <p class="a-text">「お金がない」「趣味にお金を使いたい」という言葉が出た時、多くの営業担当者は金額の話や節約の話に進みがちです。しかし、その言葉の奥には別の考えや価値観が隠れていることも少なくありません。<br><br>
+            まずは「お金ないですよね、趣味がたくさんあって素晴らしいですね。わかりますよ」と相手を肯定しましょう。「でも、少し考えてほしいのですが」と繋ぎます。そのあと「あなたのように仕事をバリバリされていて趣味が多い方は、『お金がないから進めない』のではなく、『お金がないからこそ（万が一のために）話を進める』という方が多いですが、どう思われますか？」と投げかけます。<br><br>
+            表面的な言葉だけを受け取るのではなく、お客様の考え方や価値観に目を向けることで、本当に必要な提案ができるようになります。</p>
+          </div>
+          <div class="point-block">
+            <span class="point-badge">POINT</span>
+            <p class="point-text">断られた時ほど「しゃべりすぎ」に気をつけましょう。商品の必要性をこちらから伝えるのではなく、お客様自身が商品の必要性に気づくような問いかけと会話が重要になります。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="qa-item">
+      <button class="qa-toggle" onclick="toggle(this)">
+        <span class="q-badge"><span class="q-num">Q</span>03</span>
+        <span class="q-text">法人営業（職域）で休憩室にいる若い世代に声をかけても無関心で響きません。いきなり設計書を見せても引かれてしまいます。どうアプローチすればよいでしょうか？</span>
+        <span class="qa-arrow"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <div class="qa-body">
+        <div class="qa-body-inner">
+          <div class="a-block">
+            <span class="a-badge">A</span>
+            <p class="a-text">複数人がいる休憩室などで全員に平等に話をして、いきなり設計書を見せてプレゼンに入ってしまうと、どうしても引かれてしまいます。まずはプレゼンをする手前の段階として、一人ひとりから「個別に話を聞く時間（アポ）をもらう」ことをゴールに設定してみてください。</p>
+          </div>
+          <div class="point-block">
+            <span class="point-badge">POINT</span>
+            <p class="point-text">商品の魅力を伝える前に、一人ひとりに心の準備をしてもらう必要があります。そのためには全員同時にではなく、それぞれの状況をヒアリングする方が結果としてよい方向に進みます。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="qa-item">
+      <button class="qa-toggle" onclick="toggle(this)">
+        <span class="q-badge"><span class="q-num">Q</span>04</span>
+        <span class="q-text">若い世代にアプローチした際「実家暮らしだからお母さんが管理しています」と言われて話が止まってしまいます。どう対応すべきでしょうか？</span>
+        <span class="qa-arrow"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <div class="qa-body">
+        <div class="qa-body-inner">
+          <div class="a-block">
+            <span class="a-badge">A</span>
+            <p class="a-text">「お母さんが管理している」と言われると、その時点で話が終わってしまったように感じるかもしれません。しかし、その言葉だけでお客様の考えを判断するのは早いかもしれません。<br><br>
+            実際には、「内容をよく分かっていない」「今まで考える機会がなかった」「自分で判断する自信がない」など、さまざまな状況が隠れていることがあります。そのため、「お母さんが管理している」という事実に注目するのではなく、お客様自身が現在どのように考えているのかを確認することが大切です。<br><br>
+            大切なのは、こちらが説得することではありません。お客様自身が「親に任せきりでいいのだろうか」と考えるきっかけを作ることです。</p>
+          </div>
+          <div class="point-block">
+            <span class="point-badge">POINT</span>
+            <p class="point-text">反論は断り文句ではなく、お客様の考え方を知るためのヒントです。こちらから答えを押し付けるのではなく、お客様自身が気づけるような問いかけを意識しましょう。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="qa-item">
+      <button class="qa-toggle" onclick="toggle(this)">
+        <span class="q-badge"><span class="q-num">Q</span>05</span>
+        <span class="q-text">クロージングで「家族（夫）に相談します」と言われると、それ以上踏み込めずに「じゃあいつ相談しますか？」と聞いて面談が終わってしまいます。どう対応すべきでしょうか？</span>
+        <span class="qa-arrow"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <div class="qa-body">
+        <div class="qa-body-inner">
+          <div class="a-block">
+            <span class="a-badge">A</span>
+            <p class="a-text">「家族（夫）に相談します」という言葉が出た時、多くの場合は本当に相談したいというよりも、「商品が良いのはわかるけれど、今この場では決めたくない」という心理が隠れています。<br><br>
+            大切なのは、お客様を説得することではありません。お客様自身が「なぜ相談したいのだろう」「本当に相談が必要なのだろうか」と考えるきっかけを作ることです。お客様自身が気づきを得ることで、その後の会話も前向きに進みやすくなります。</p>
+          </div>
+          <div class="point-block">
+            <span class="point-badge">POINT</span>
+            <p class="point-text">「家族に相談します」という言葉の背景には、本当の不安や迷いが隠れていることがあります。相談の予定を確認する前に、まずはお客様の本音を引き出す会話を心がけましょう。セールスパーソンはしゃべりすぎず、お客様自身に考えてもらうような流れ作りが重要です。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="qa-item">
+      <button class="qa-toggle" onclick="toggle(this)">
+        <span class="q-badge"><span class="q-num">Q</span>06</span>
+        <span class="q-text">初対面の人と話すのが苦手で、飛び込み営業の勇気が出ません。訪問先の会社の前に来ると気分が落ち込んでしまいます。一度話して関係性ができれば自信はあるのですが、どうすればよいでしょうか？</span>
+        <span class="qa-arrow"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <div class="qa-body">
+        <div class="qa-body-inner">
+          <div class="a-block">
+            <span class="a-badge">A</span>
+            <p class="a-text">関係構築後の商談に自信があるのであれば、課題は商談の初期フェーズである「ファーストアプローチ」にあると考えられます。<br><br>
+            訪問先の前で気持ちが重くなる原因の一つは、「何をどう話せばいいのか」が自分の中で整理されていないことです。まずは商品知識をしっかり身につけ、自分なりの話の流れを整理しておくことが大切です。また、初期段階でよくある断り文句への対応方法を知っておくだけでも、心理的な負担は大きく軽減されます。</p>
+          </div>
+          <div class="point-block">
+            <span class="point-badge">POINT</span>
+            <p class="point-text">飛び込み営業で必要なのは、勢いや根性だけではありません。事前の準備によって不安を減らし、お客様との会話に集中できる状態を作ることが重要です。自分が話すことばかりを考えるのではなく、お客様から話を引き出すことを意識すると、自然と営業は進めやすくなります。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="qa-item">
+      <button class="qa-toggle" onclick="toggle(this)">
+        <span class="q-badge"><span class="q-num">Q</span>07</span>
+        <span class="q-text">飛び込み営業で「今は間に合ってます」「必要ないです」と門前払いされるのが一番きついです。とりあえず資料を置いて帰り後日再訪しようと考えていますが、その場で捨てられてしまわないか不安です。効果的な切り返しはありますか？</span>
+        <span class="qa-arrow"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <div class="qa-body">
+        <div class="qa-body-inner">
+          <div class="a-block">
+            <span class="a-badge">A</span>
+            <p class="a-text">「今は間に合っています」「必要ないです」といった断り文句は、飛び込み営業では非常によくある反応です。必要以上に落ち込む必要はありません。<br><br>
+            こうした言葉が出る背景には、本当に必要がないというよりも、「突然の訪問なので対応したくない」「よく分からないものに時間を使いたくない」といった心理が隠れていることも少なくありません。<br><br>
+            大切なのは、その場で商品の良さを説明して説得しようとすることではありません。まずは相手の状況や考えを理解し、なぜそのような反応になっているのかを把握することが重要です。</p>
+          </div>
+          <div class="point-block">
+            <span class="point-badge">POINT</span>
+            <p class="point-text">飛び込み営業では、断り文句を論破しようとしないことが大切です。相手の言葉の背景にある本音を理解しようとする姿勢が、その後の関係構築につながります。資料を置いて帰ることよりも、お客様との会話を通じて興味や関心を引き出すことを意識しましょう。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="qa-item">
+      <button class="qa-toggle" onclick="toggle(this)">
+        <span class="q-badge"><span class="q-num">Q</span>08</span>
+        <span class="q-text">初回面談から次の提案に繋がらず、「少し考えさせてください」と断られて終わってしまいます。ヒアリングを丁寧に行おうとしているのですが、うまくいきません。</span>
+        <span class="qa-arrow"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <div class="qa-body">
+        <div class="qa-body-inner">
+          <div class="a-block">
+            <span class="a-badge">A</span>
+            <p class="a-text">初回面談から次回の提案に繋がらない場合、ヒアリングの量や質だけが問題とは限りません。<br><br>
+            「少し考えさせてください」「他で入っています」「価格が高いです」といった言葉が出た時に、その背景にある不安や迷いを十分に引き出せていないケースも少なくありません。<br><br>
+            もし提案まで進んだ後の成約率が高いのであれば、課題は商品説明そのものではなく、初回面談の段階でお客様の本音を引き出し、次のステップに進むための土台作りにある可能性があります。</p>
+          </div>
+          <div class="point-block">
+            <span class="point-badge">POINT</span>
+            <p class="point-text">「考えさせてください」という言葉が出た時は、その言葉自体に注目するのではなく、背景にある本音に目を向けることが重要です。お客様自身が抱えている不安や課題について考え、話してもらえるような会話を意識しましょう。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="qa-item">
+      <button class="qa-toggle" onclick="toggle(this)">
+        <span class="q-badge"><span class="q-num">Q</span>09</span>
+        <span class="q-text">面談で「持ち帰って主人と相談させてください」と言われ、後日連絡すると「やっぱり現状維持で（見送ります）」と断られてしまいます。効果的な対応方法はありますか？</span>
+        <span class="qa-arrow"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <div class="qa-body">
+        <div class="qa-body-inner">
+          <div class="a-block">
+            <span class="a-badge">A</span>
+            <p class="a-text">「主人と相談してから決めます」という言葉が出た時、多くの営業担当者はそのまま持ち帰っていただき、後日の返事を待ってしまいます。しかし、後日になると「今回は見送ります」という結果になってしまうことは少なくありません。<br><br>
+            このようなケースでは、ご主人への相談そのものが問題なのではなく、お客様自身の中でまだ判断材料が整理できていなかったり、不安や迷いが残っていたりする可能性があります。<br><br>
+            そのため、「相談するかどうか」ではなく、「何について相談したいのか」「どのような点で迷っているのか」を丁寧に確認することが重要です。</p>
+          </div>
+          <div class="point-block">
+            <span class="point-badge">POINT</span>
+            <p class="point-text">「主人と相談します」という言葉が出た時は、相談すること自体に注目するのではなく、不安や迷いに目を向けることが大切です。お客様が何に引っかかっているのかを理解できれば、次の一歩に進むための会話もしやすくなります。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="qa-item">
+      <button class="qa-toggle" onclick="toggle(this)">
+        <span class="q-badge"><span class="q-num">Q</span>10</span>
+        <span class="q-text">M&A業界のテレアポに転職したのですが、1日200件近く電話をかけて大半は断られます。相手の時間を奪い迷惑をかけているという罪悪感が強く、精神的にきついです。割り切れず会社に行きたくなくなってしまいます。</span>
+        <span class="qa-arrow"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <div class="qa-body">
+        <div class="qa-body-inner">
+          <div class="a-block">
+            <span class="a-badge">A</span>
+            <p class="a-text">最終的には、ご自身がどのような働き方をしたいのかを考えることが大切です。もし目標達成への意欲よりも、断られることへの負担の方が大きくなっているのであれば、今後の働き方について改めて考えてみるのも一つの選択肢でしょう。<br><br>
+            ただ、現在の悩みは「テレアポという仕事そのものが向いていない」というよりも、最初の接点づくりに苦戦していることが原因かもしれません。会話の組み立て方や断られた時の対応を学ぶことで、結果は大きく変わる可能性があります。<br><br>
+            成果が見えないまま数だけを追い続けるのは精神的にも苦しくなります。まずは件数だけではなく、一件ごとの会話の質に目を向けることが改善への第一歩になります。</p>
+          </div>
+          <div class="point-block">
+            <span class="point-badge">POINT</span>
+            <p class="point-text">断られることが続くと、「もっと頑張らなければ」と考えてしまいがちです。しかし営業は気合いや根性だけで成果が決まる仕事ではありません。件数を増やすことだけに意識を向けるのではなく、一つひとつの会話を振り返りながら改善を積み重ねていくことが大切です。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="qa-item">
+      <button class="qa-toggle" onclick="toggle(this)">
+        <span class="q-badge"><span class="q-num">Q</span>11</span>
+        <span class="q-text">テレアポで経営者の方に「今忙しい」「タイミングじゃない」「家族経営だから必要ない」と断られた際、切り返しができず「わかりました」と電話を切ってしまいます。どう対応すればよいでしょうか？</span>
+        <span class="qa-arrow"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <div class="qa-body">
+        <div class="qa-body-inner">
+          <div class="a-block">
+            <span class="a-badge">A</span>
+            <p class="a-text">テレアポでよくある「今忙しい」「タイミングじゃない」「家族経営だから必要ない」といった言葉は、その内容そのものが理由とは限りません。<br><br>
+            特に電話での営業では、相手は限られた時間の中で対応しているため、まずは会話を早く終わらせようとして反射的に断り文句を口にすることも少なくありません。<br><br>
+            言葉をそのまま受け取って会話を終えるのではなく、「なぜそう感じているのか」「何が気になっているのか」を丁寧に探ることが大切です。テレアポは商品を売り込む場ではなく、まずは相手に興味を持ってもらうための入り口です。</p>
+          </div>
+          <div class="point-block">
+            <span class="point-badge">POINT</span>
+            <p class="point-text">断り文句が出た時は、すぐに引き下がるか説得するかの二択で考えないことが重要です。相手がそう答えた理由を理解しようとすることで、会話の糸口が見つかることがあります。まずはアポイント獲得をゴールに置きながら、相手との接点を作ることを意識してみましょう。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="qa-item">
+      <button class="qa-toggle" onclick="toggle(this)">
+        <span class="q-badge"><span class="q-num">Q</span>12</span>
+        <span class="q-text">自分はお客様のインサイト（本音）を感覚的に捉えて仕事を取れるのですが、すべて「感覚」でやってきたため、新しいメンバーに「どうやっているか」を言語化して教えることができず、再現性が低いのが悩みです。</span>
+        <span class="qa-arrow"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <div class="qa-body">
+        <div class="qa-body-inner">
+          <div class="a-block">
+            <span class="a-badge">A</span>
+            <p class="a-text">「自分は売れるのに、その理由を人に説明できない」という悩みは、トップセールスや経営者の方によく見られます。<br><br>
+            ご自身では自然に相手の反応を読み取り、その場に応じて対応できているため、特別なことをしている感覚がないかもしれません。しかし、周囲から見ると、その判断基準や進め方が見えないため、同じように成果を出すことが難しくなってしまいます。<br><br>
+            再現性を高めるためには、自分がどのタイミングで何を見ているのか、どのような流れで会話を進めているのかを整理することが大切です。個人の経験や勘だけに頼るのではなく、誰でも実践できる仕組みに落とし込むことができれば、チーム全体の成果向上にもつながるでしょう。</p>
+          </div>
+          <div class="point-block">
+            <span class="point-badge">POINT</span>
+            <p class="point-text">成果を出している人ほど、「当たり前にやっていること」を見落としがちです。まずは商談の流れを振り返り、自分がどの場面で何を感じ取り、どのような問いかけをしているのかを書き出してみましょう。感覚を言語化できるようになると、組織の中でも再現しやすい仕組みを作れるようになります。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="qa-item">
+      <button class="qa-toggle" onclick="toggle(this)">
+        <span class="q-badge"><span class="q-num">Q</span>13</span>
+        <span class="q-text">テレアポからの初回商談で、お客様との温度差が掴みにくく戸惑ってしまいます。「こんな質問をしたら相手にどう思われるだろうか」と考えすぎてしまい、うまく深掘りした質問ができません。</span>
+        <span class="qa-arrow"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <div class="qa-body">
+        <div class="qa-body-inner">
+          <div class="a-block">
+            <span class="a-badge">A</span>
+            <p class="a-text">お客様との温度差が分からず、質問をためらってしまうことは珍しくありません。<br><br>
+            特に初回商談では、「失礼だと思われないだろうか」「聞きすぎではないだろうか」と考えすぎてしまい、本当に知りたいことまで踏み込めなくなることがあります。<br><br>
+            大切なのは、「どこまで聞いてよいか」を探り続けることではなく、何を理解するために質問しているのかを自分の中で明確にしておくことです。会話の目的が整理されていると、質問そのものに迷いが少なくなります。また、お客様も「詮索されている」のではなく、「理解しようとしてくれている」と感じやすくなります。</p>
+          </div>
+          <div class="point-block">
+            <span class="point-badge">POINT</span>
+            <p class="point-text">深掘りの質問ができない時は、「どんな質問をするか」よりも、「何を理解したいのか」を整理してみましょう。質問の目的が明確になると、自然と会話は深まりやすくなります。相手にどう思われるかを気にするよりも、相手を理解することに意識を向けることが大切です。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="qa-item">
+      <button class="qa-toggle" onclick="toggle(this)">
+        <span class="q-badge"><span class="q-num">Q</span>14</span>
+        <span class="q-text">高額商品（輸入車）の営業をしています。クロージングまで進めば半数は成約できるのですが、次の商談日を打診しても「今月は忙しい」「考えて連絡します」と言われ、アポイントが取れないまま連絡もつかなくなってしまいます。</span>
+        <span class="qa-arrow"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <div class="qa-body">
+        <div class="qa-body-inner">
+          <div class="a-block">
+            <span class="a-badge">A</span>
+            <p class="a-text">クロージングまで進んだ際の成約率が高いのであれば、商品説明や提案内容そのものに大きな問題はないと考えられます。<br><br>
+            「今月は忙しい」「考えて連絡します」と言われたまま次回の約束が決まらない場合は、その手前の段階でお客様の迷いや判断材料を十分に整理できていない可能性があります。<br><br>
+            こうした言葉は、「購入する気がない」という意味ではなく、「まだ決断する準備が整っていない」というサインであることも少なくありません。そのため、日程を決めてもらうことだけに意識を向けるのではなく、お客様が何を比較しているのか、どの部分で決めきれないのかを理解することが重要です。</p>
+          </div>
+          <div class="point-block">
+            <span class="point-badge">POINT</span>
+            <p class="point-text">「忙しい」「考えておきます」という言葉が出た時は、予定の調整に意識を向けるよりも、お客様がまだ決めきれない理由を探ることが大切です。次回の約束を取ることを目的にするのではなく、お客様が納得して前に進める状態を作ることを意識すると、その後の商談も進めやすくなります。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q15 -->
+    <div class="qa-item">
+      <button class="qa-toggle" onclick="toggle(this)">
+        <span class="q-badge"><span class="q-num">Q</span>15</span>
+        <span class="q-text">反論処理をして「忙しい」という断り文句を突破できたとしても、次に「家族に相談します」など別の断り文句が出てきた場合はどう対応すればよいでしょうか？</span>
+        <span class="qa-arrow"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <div class="qa-body">
+        <div class="qa-body-inner">
+          <div class="a-block">
+            <span class="a-badge">A</span>
+            <p class="a-text">「忙しい」と言われた後に、「家族に相談します」「今は必要ありません」といった別の言葉が出てくることは珍しくありません。<br><br>
+            しかし、そこで新しい断り文句が出てきたからといって、まったく別の問題が発生しているとは限りません。お客様自身も自分の気持ちを整理しながら話しているため、会話を続ける中でさまざまな理由が出てくることがあります。<br><br>
+            大切なのは、一つひとつの言葉に振り回されることではなく、お客様がどこで立ち止まっているのかを見極めることです。断り文句に対して正解の切り返しを探すよりも、なぜ決断できないのか、何が気になっているのかを丁寧に確認していくことで、本当に解決すべきポイントが見えてきます。</p>
+          </div>
+          <div class="point-block">
+            <span class="point-badge">POINT</span>
+            <p class="point-text">断り文句が次々と出てきた時は、その都度説得しようとする必要はありません。大切なのは、お客様が何に迷い、何に納得できていないのかを整理していくことです。一問一答のように切り返すのではなく、お客様の考えを深掘りする会話を意識してみましょう。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q16 -->
+    <div class="qa-item">
+      <button class="qa-toggle" onclick="toggle(this)">
+        <span class="q-badge"><span class="q-num">Q</span>16</span>
+        <span class="q-text">ヒアリングは得意でお客様と関係性を作れるのですが、プレゼン後の「最後の押し（クロージング）」が苦手です。お客様が迷っていると「一旦持ち帰ってください」と引いてしまい、その後連絡が途絶えてしまいます。</span>
+        <span class="qa-arrow"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <div class="qa-body">
+        <div class="qa-body-inner">
+          <div class="a-block">
+            <span class="a-badge">A</span>
+            <p class="a-text">ヒアリングが得意で、お客様との関係性も築けているのであれば、大きな課題はクロージングの場面にあるのかもしれません。<br><br>
+            「無理に勧めてはいけない」と考え、一歩引いてしまうこともありますよね。しかし、その迷いは必ずしもお客様のためになるとは限りません。お客様が真剣に検討しているからこそ、不安や確認したいことが出てきている場合もあります。その段階で持ち帰っていただくと、時間の経過とともに熱量が下がり、結果として商談が止まってしまうことも少なくありません。<br><br>
+            大切なのは、お客様が判断するための情報をお客様と一緒に整理することです。</p>
+          </div>
+          <div class="point-block">
+            <span class="point-badge">POINT</span>
+            <p class="point-text">クロージングで迷いが出た時は、「押すか引くか」の二択で考えないことが重要です。お客様が決断できない理由を一緒に整理することで、納得感のある判断につながりやすくなります。迷いが出た場面こそ、商品の説明ではなく、お客様の考えを聞く時間にしてみましょう。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q17 -->
+    <div class="qa-item">
+      <button class="qa-toggle" onclick="toggle(this)">
+        <span class="q-badge"><span class="q-num">Q</span>17</span>
+        <span class="q-text">商談の前半はうまくいき提案まで進むのですが、クロージングで「少し考えます」「ネットで調べてみます」と言われてしまい、その後連絡が取れなくなってしまいます。どう切り返せばよかったのでしょうか？</span>
+        <span class="qa-arrow"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <div class="qa-body">
+        <div class="qa-body-inner">
+          <div class="a-block">
+            <span class="a-badge">A</span>
+            <p class="a-text">商談の前半が順調で提案まで進めているのであれば、お客様との関係構築やヒアリングには大きな問題がないと考えられます。<br><br>
+            「少し考えます」「ネットで調べてみます」という言葉が出た時に、営業担当者が正しさを説明しようとすると、お客様によっては抵抗感を持ってしまうことがあります。例えば「ネットの情報は信用しない方がいいですよ」と伝えたとしても、お客様からすると「自分で調べて判断したい」という気持ちが強くなり、かえって距離ができてしまうこともあります。<br><br>
+            大切なのは、お客様の判断を否定することではなく、なぜ調べたいと思ったのか、どのような点が気になっているのかを理解することです。</p>
+          </div>
+          <div class="point-block">
+            <span class="point-badge">POINT</span>
+            <p class="point-text">お客様が「調べてみます」と言った時は、情報収集そのものを止めようとしないことが大切です。何を確認したいのか、どこに不安を感じているのかを知ることで、より適切な提案や情報提供ができるようになります。相手の判断を変えようとするのではなく、判断材料を整理するサポートを意識してみましょう。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q18 -->
+    <div class="qa-item">
+      <button class="qa-toggle" onclick="toggle(this)">
+        <span class="q-badge"><span class="q-num">Q</span>18</span>
+        <span class="q-text">「検討します」と言われた際、具体的にどのように切り返せば、押し売りにならずにお客様の背中を押すことができるでしょうか？</span>
+        <span class="qa-arrow"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <div class="qa-body">
+        <div class="qa-body-inner">
+          <div class="a-block">
+            <span class="a-badge">A</span>
+            <p class="a-text">「検討します」という言葉が出た時、多くの場合は"完全な拒否"ではなく、「今この場では決めきれない」という状態であることが多いです。<br><br>
+            そのため、無理に結論を迫るのではなく、お客様が何について検討しているのかを整理することが重要になります。気になっている点や判断に必要な材料が明確になると、その後の意思決定もしやすくなります。<br><br>
+            「検討する」と言いながらも、そのまま時間だけが過ぎてしまうケースも少なくありません。だからこそ、お客様自身が何を確認すれば納得できるのかを一緒に言語化していくことが大切です。</p>
+          </div>
+          <div class="point-block">
+            <span class="point-badge">POINT</span>
+            <p class="point-text">「検討します」という言葉は、終わりではなく"保留"のサインです。大切なのは結論を急がせることではなく、お客様がどこで迷っているのかを明確にすることです。判断材料を一緒に整理することで、結果的にスムーズな意思決定につながります。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q19 -->
+    <div class="qa-item">
+      <button class="qa-toggle" onclick="toggle(this)">
+        <span class="q-badge"><span class="q-num">Q</span>19</span>
+        <span class="q-text">これまで携帯電話販売の営業では成果を出せていたのですが、法人向け提案営業に切り替わってからお客様の本音や課題を深く引き出せずに悩んでいます。業種ごとに抱える悩みが違うため、どのような提案が刺さるのかが分かりません。</span>
+        <span class="qa-arrow"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </button>
+      <div class="qa-body">
+        <div class="qa-body-inner">
+          <div class="a-block">
+            <span class="a-badge">A</span>
+            <p class="a-text">扱う商材が有形から無形に変わり、さらに法人向けになると、「業界知識を増やさなければ対応できない」と感じる人は少なくありません。しかし、実際にはそこが成果を分ける本質ではないケースが多いです。<br><br>
+            業種ごとの知識を広げることよりも先に必要なのは、どの相手にも共通する「考え方の流れ」や「話の深め方」を持つことです。そこが整っていない状態だと、どれだけ知識を増やしても商談ごとに対応がバラついてしまいます。<br><br>
+            重要なのは"何を知っているか"ではなく、"どう聞いていくか"です。これまで培ってきた共感力や安心感を与える力は、そのまま法人営業でも大きな強みになります。</p>
+          </div>
+          <div class="point-block">
+            <span class="point-badge">POINT</span>
+            <p class="point-text">業種ごとの正解を探し始めると、かえって迷いが増えることがあります。まずは相手の話をどのように受け取り、どの順番で整理していくかという"会話の流れ"を意識することが大切です。その土台ができると、どんな業界でも自然と提案の方向性が見えてきます。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /.qa-list -->
+
+  <!-- FOOTER CTA -->
+  <div class="footer-cta">
+    <p>ここまで19のQ&Aをご覧いただき、ありがとうございます。</p>
+    <p>営業の現場では、個々の断り文句や状況は違って見えますが、<br>その多くは<strong>「どこでお客様の考えが整理されていないか」</strong>という一点に集約されます。</p>
+    <p class="accent">大切なのは、無理に説得することでも、テクニックを増やすことでもなく、<br>お客様自身が"納得できる状態"を一緒につくっていくことです。</p>
+    <p class="closing">成約率アップカウンセリングでは、会社で教わるような一般論で終わらず、<br>実際の商談ベースであなた専用の解決策をお伝えします。<br>お会いできるのを楽しみにしています。</p>
+  </div>
+
+</div><!-- /.container -->
+
+<script>
+  function toggle(btn) {
+    const item = btn.closest('.qa-item');
+    const body = item.querySelector('.qa-body');
+    const isOpen = item.classList.contains('open');
+
+    // Close all
+    document.querySelectorAll('.qa-item.open').forEach(el => {
+      el.classList.remove('open');
+      el.querySelector('.qa-body').style.maxHeight = null;
+    });
+
+    // Open clicked (if it was closed)
+    if (!isOpen) {
+      item.classList.add('open');
+      body.style.maxHeight = body.scrollHeight + 'px';
+      setTimeout(() => item.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+    }
+  }
+</script>
+</body>
+</html>
